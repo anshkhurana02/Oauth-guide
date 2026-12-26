@@ -62,6 +62,13 @@ function Answer({ question, claim, missing }: { question: string; claim?: Claim;
 function Work({ guide }: { guide: Guide }) {
   return (
     <>
+      {guide.requirements.length > 0 && (
+        <div className="mb-8 border-t border-line">
+          <More title="Before you start">
+            <ul className="list-disc space-y-2 pl-5">{guide.requirements.map((r, i) => <li key={i}>{r.text} <Evidence claim={r} /></li>)}</ul>
+          </More>
+        </div>
+      )}
       <p className="mb-3 mt-1 text-soft">Select a step for details. “AI” means an assistant such as Claude Code or Cursor.</p>
       <ol className="border-t border-line">
         {guide.steps.map((step, i) => (
@@ -87,11 +94,6 @@ function Work({ guide }: { guide: Guide }) {
         ))}
       </ol>
       <div className="mt-8 border-t border-line">
-        {guide.requirements.length > 0 && (
-          <More title="Before you start">
-            <ul className="list-disc space-y-2 pl-5">{guide.requirements.map((r, i) => <li key={i}>{r.text} <Evidence claim={r} /></li>)}</ul>
-          </More>
-        )}
         {guide.blockers.length > 0 && (
           <More title="If you get stuck">
             {guide.blockers.map((b, i) => (

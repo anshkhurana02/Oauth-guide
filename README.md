@@ -2,7 +2,7 @@
 
 Look up an app and see how to set up your own OAuth app with that provider: how hard it is, how long approval takes, what could block you, and which parts an AI agent can do.
 
-- **Live site:** _add your Vercel link_
+- **Live site:** https://oauth-runway-phi.vercel.app
 - **Example guides:** Notion (no approval), Slack (hidden limit), Gmail (long review), LinkedIn (approval before building)
 - **Live generation:** type any app, or select **Refresh guide**, and an agent researches it and writes a guide while you watch
 
@@ -61,7 +61,7 @@ Each new guide uses 7 or 8 Tavily credits and 5 or 6 Gemini requests.
 | LinkedIn gives no review time | Said so instead of guessing |
 | Notion set up for real, with AI help | It took 13 minutes. The AI opened the page and filled in the form. A person signed in, accepted the terms and handled the secret. `scripts/test-notion.mjs` then completed the OAuth flow and made an API call. The wrong sign-in method is selected by default, so we added a warning. `http://localhost` works as a redirect address. |
 | 30 facts across six live guides (Calendly, Airtable, HubSpot, Xero, Zoom, Trello), checked before and after fixes | Correct went from 17 to 21, partly correct from 5 to 9, wrong from 5 to 0, and "can't tell" from 3 to 0. A person marked "before" and an AI marked "after". |
-| Two apps we had never tried: Dropbox and Asana | Dropbox was right, including its 50 and 500 user limits. Asana's guide said the docs were unclear on approval, but they ask for a review before other workspaces use the app. One of our own rules hid that, so we corrected it. |
+| Two apps we had never tried: Dropbox and Asana | Dropbox was right, including its 50 and 500 user limits. Asana's guide said the docs were unclear on approval, but they ask for a review before other workspaces use the app. One of our own rules hid that. After the fix, the summary says so, though one line under it still mentions only the public directory. |
 | Why the first round had errors | The agent mixed up creating an app with launching it, read pages about the wrong kind of app, and used out-of-date limits. All three are fixed in code. |
 | 15 facts in the Gmail, Slack and LinkedIn examples | 13 correct, 2 partly correct (both Slack, now fixed). A person marked Gmail. An AI marked Slack and LinkedIn. |
 
