@@ -54,7 +54,7 @@ Each new guide uses 7 or 8 Tavily credits and 5 or 6 Gemini requests.
 
 ## What was checked
 
-| Finding | What we did |
+| Finding | What I did |
 |---|---|
 | Slack's announcement says older installs aren't affected by the 2025 limits. Its deprecations page gives a March 2026 date for them. | Shown as unresolved |
 | Google says about 6 weeks for restricted scopes. Nango, a vendor, says 5 to 20 days with preparation. | Led with Google, noted the other |
