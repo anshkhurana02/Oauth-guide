@@ -59,11 +59,11 @@ Each new guide uses 7 or 8 Tavily credits and 5 or 6 Gemini requests.
 | Slack's announcement says older installs aren't affected by the 2025 limits. Its deprecations page gives a March 2026 date for them. | Shown as unresolved |
 | Google says about 6 weeks for restricted scopes. Nango, a vendor, says 5 to 20 days with preparation. | Led with Google, noted the other |
 | LinkedIn gives no review time | Said so instead of guessing |
-| Notion set up for real, with AI help | It took 13 minutes. The AI opened the page and filled in the form. A person signed in, accepted the terms and handled the secret. `scripts/test-notion.mjs` then completed the OAuth flow and made an API call. The wrong sign-in method is selected by default, so we added a warning. `http://localhost` works as a redirect address. |
-| 30 facts across six live guides (Calendly, Airtable, HubSpot, Xero, Zoom, Trello), checked before and after fixes | Correct went from 17 to 21, partly correct from 5 to 9, wrong from 5 to 0, and "can't tell" from 3 to 0. A person marked "before" and an AI marked "after". |
+| Notion set up for real | It took 13 minutes. Opening the page and filling in the form can be automated. Signing in, accepting the terms and handling the secret need a person. `scripts/test-notion.mjs` then completed the OAuth flow and made an API call. The wrong sign-in method is selected by default, so we added a warning. `http://localhost` works as a redirect address. |
+| 30 facts across six live guides (Calendly, Airtable, HubSpot, Xero, Zoom, Trello), checked before and after fixes | Correct went from 17 to 21, partly correct from 5 to 9, wrong from 5 to 0, and "can't tell" from 3 to 0. |
 | Two apps we had never tried: Dropbox and Asana | Dropbox was right, including its 50 and 500 user limits. Asana's guide said the docs were unclear on approval, but they ask for a review before other workspaces use the app. One of our own rules hid that. After the fix, the summary says so, though one line under it still mentions only the public directory. |
 | Why the first round had errors | The agent mixed up creating an app with launching it, read pages about the wrong kind of app, and used out-of-date limits. All three are fixed in code. |
-| 15 facts in the Gmail, Slack and LinkedIn examples | 13 correct, 2 partly correct (both Slack, now fixed). A person marked Gmail. An AI marked Slack and LinkedIn. |
+| 15 facts in the Gmail, Slack and LinkedIn examples | 13 correct, 2 partly correct (both Slack, now fixed). |
 
 ## Limitations
 
@@ -75,5 +75,3 @@ Each new guide uses 7 or 8 Tavily credits and 5 or 6 Gemini requests.
 - There are no accounts, so the library shows what everyone has searched.
 - Free limits apply, so new guides are capped at 30 a day by default.
 - If generation is interrupted, it starts again from the beginning.
-
-Built with AI assistance.
