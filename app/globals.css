@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-body: "Instrument Sans Variable", system-ui, sans-serif;
+  --color-paper: #0f141b;
+  --color-card: #171e28;
+  --color-ink: #e8edf4;
+  --color-soft: #9dabbe;
+  --color-line: #2c3746;
+  --color-go: #62d3a5;
+  --color-gosoft: #12352a;
+  --color-wait: #f4bd66;
+  --color-waitsoft: #3a2a10;
+  --color-stop: #ff9dab;
+  --color-stopsoft: #431d26;
+  --color-link: #93b4ff;
+}
+
+html { color-scheme: dark; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); line-height: 1.55; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; text-wrap: balance; }
+p, li { overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--color-link); outline-offset: 2px; }
+button { cursor: pointer; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+}
+@media print { .no-print { display: none !important; } [role="tabpanel"] { display: block !important; } }
+
+/* Click-to-open rows */
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.chevron { transition: transform 0.15s; }
+details[open] > summary .chevron { transform: rotate(90deg); }
