@@ -1,6 +1,6 @@
 // The browser calls this to look up or create a guide. Progress is sent back line by line while it works.
 import { generateGuide, NotFoundError } from "@/lib/agent";
-import { getCurated } from "@/lib/curated";
+import { getCurated, isTested } from "@/lib/curated";
 import { finishRun, getSavedGuide, saveGuide, startRun } from "@/lib/db";
 import { toSlug } from "@/lib/slug";
 
@@ -27,7 +27,7 @@ export async function POST(request: Request) {
       try {
         if (!slug) throw new NotFoundError("Type an app's name or website address.");
         const example = getCurated(slug);
-        if (example && !refresh) return send({ type: "done", slug: example.slug });
+        if (example && (!refresh || isTested(example))) return send({ type: "done", slug: example.slug });
 
         const saved = await getSavedGuide(example?.slug ?? slug);
         const fresh = saved && Date.now() - Date.parse(saved.lastChecked) < REFRESH_AFTER_MS;

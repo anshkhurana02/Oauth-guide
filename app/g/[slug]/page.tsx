@@ -6,6 +6,7 @@ import { ComposioPanel } from "@/components/ComposioPanel";
 import { Evidence, PathBadge } from "@/components/Evidence";
 import { GuideActions } from "@/components/GuideActions";
 import { SearchBox } from "@/components/SearchBox";
+import { isTested } from "@/lib/curated";
 import { findIn, getComposioList } from "@/lib/composio";
 import { getGuide } from "@/lib/guides";
 import { agentPrompt } from "@/lib/markdown";
@@ -44,7 +45,7 @@ function More({ title, children }: { title: string; children: React.ReactNode })
 
 function reviewStatus(guide: Guide) {
   if (guide.humanReviewed) return "Checked by a person";
-  if (guide.steps.some((s) => s.claim.status === "tested")) return "Written from official docs, and set up for real by us";
+  if (isTested(guide)) return "Written from official docs, and set up for real by us";
   return guide.origin === "curated" ? "Written from official docs, not yet reviewed by a person" : "Written by the agent, not reviewed by a person";
 }
 
@@ -251,7 +252,7 @@ export default async function GuidePage({ params }: Props) {
           </div>
         ))}
       </dl>
-      <GuideActions prompt={agentPrompt(guide)} refresh={{ app: guide.appName, lastWritten: guide.lastChecked }} />
+      <GuideActions prompt={agentPrompt(guide)} refresh={isTested(guide) ? undefined : { app: guide.appName, lastWritten: guide.lastChecked }} />
 
       {/* 3. The details, one tab at a time */}
       <Tabs

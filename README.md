@@ -45,12 +45,13 @@ Each new guide uses 7 or 8 Tavily credits and 5 or 6 Gemini requests.
 
 - **Four contrasting examples, not 100 guides.** Each shows a different kind of difficulty.
 - **Hands-on time and waiting time are separate.** They affect a launch plan in different ways.
+- **Testing led to two metrics: customer limit (new) and cost (expanded).** Setup steps alone missed what happens when a product grows. Where the docs say so, guides now show how many customers you can have before approval, what it costs to start, and when payment begins.
 - **Every fact carries a label:** tested, sourced, our estimate or unverified. A wrong timeline is worse than an honest gap.
 - **Quotes are checked by code, not only by AI.** A model can invent a quote, but it can't make that quote appear on the page.
 - **Fixed steps, not a free-roaming agent.** This is easier to debug, and its cost is predictable.
 - **Every step says who does it.** Agents can draft and research. People must sign in, accept terms and prove identity.
 - **Composio support comes first.** The best answer is sometimes "you don't need your own app". Support is read from Composio's public list, never guessed.
-- **Example guides have a hand-written copy in code.** The newer of the hand-written and live versions is shown. The copy still loads if the database is down.
+- **Example guides have a hand-written copy in code.** The newer of the hand-written and live versions is shown. The copy still loads if the database is down. The tested Notion guide can't be replaced by a refresh.
 
 ## What was checked
 

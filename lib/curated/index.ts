@@ -192,3 +192,6 @@ const linkedin: Guide = {
 
 export const curatedGuides: Guide[] = [notion, slack, gmail, linkedin];
 export const getCurated = (slug: string) => curatedGuides.find((g) => g.slug === slug) ?? null;
+
+// We did these steps for real. A refresh must not replace that evidence with an AI-written guide.
+export const isTested = (g: Guide) => g.steps.some((s) => s.claim.status === "tested");
