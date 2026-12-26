@@ -3,7 +3,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-// How many pages of this site have been opened in this tab. The Back button uses it.
 export const visits = { count: 0, last: "" };
 
 const icon = { className: "size-5 shrink-0 max-md:hidden", viewBox: "0 0 20 20", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", "aria-hidden": true } as const;
@@ -13,7 +12,6 @@ const ITEMS = [
   { href: "/how-it-works", label: "How it's checked", active: (p: string) => p === "/how-it-works", svg: <svg {...icon}><circle cx="10" cy="10" r="7" /><path d="m7 10.2 2.2 2.2L13.2 8" /></svg> },
 ];
 
-// A column on the left on computers, a bar along the top on phones.
 export function Sidebar() {
   const path = usePathname();
   useEffect(() => {

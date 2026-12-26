@@ -1,4 +1,3 @@
-// Text versions of a guide: one to share, one to hand to a coding agent.
 import { APPROVAL_LABEL, PATH_LABEL, WHO_LABEL, type Claim, type Guide } from "./types";
 
 const cite = (c: Claim) => (c.source ? ` ([${c.status}](${c.source.url}))` : ` (${c.status})`);

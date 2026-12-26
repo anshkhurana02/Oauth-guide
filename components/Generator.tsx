@@ -20,7 +20,7 @@ export function Generator({ app, refresh }: { app: string; refresh: boolean }) {
   const currentIndex = STEPS.findIndex(([id]) => id === current);
 
   useEffect(() => {
-    if (started.current) return; // React runs effects twice in development; only start one guide
+    if (started.current) return;
     started.current = true;
     (async () => {
       let finished = false;
@@ -45,7 +45,7 @@ export function Generator({ app, refresh }: { app: string; refresh: boolean }) {
           lines.forEach(handle);
         }
         handle(buffer);
-      } catch { /* handled below */ }
+      } catch {}
       if (!finished) setError("The connection dropped before the guide was ready. Please try again.");
     })();
   }, [app, refresh, router]);

@@ -33,7 +33,6 @@ const Chevron = () => (
   <svg className="chevron size-4 shrink-0 text-soft" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M6 3l5 5-5 5" /></svg>
 );
 
-// A row that opens when clicked. Keeps the page short without hiding anything for good.
 function More({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <details className="border-b border-line">
@@ -49,7 +48,6 @@ function reviewStatus(guide: Guide) {
   return guide.origin === "curated" ? "Written from official docs, not yet reviewed by a person" : "Written by the agent, not reviewed by a person";
 }
 
-// One question with its answer and proof.
 function Answer({ question, claim, missing }: { question: string; claim?: Claim; missing: string }) {
   const found = claim && claim.status !== "unverified";
   return (
@@ -232,7 +230,6 @@ export default async function GuidePage({ params }: Props) {
     <article className="mx-auto max-w-3xl">
       <BackButton />
 
-      {/* 1. Which app, and the verdict */}
       <div className="flex items-center gap-4 sm:gap-5">
         <AppLogo name={guide.appName} website={guide.website} composioSlug={"slug" in composio ? composio.slug : undefined} size={64} />
         <h1 className="text-4xl font-bold sm:text-6xl">{guide.appName}<span className="sr-only"> OAuth app guide</span></h1>
@@ -243,7 +240,6 @@ export default async function GuidePage({ params }: Props) {
       {guide.approval && <p className="mt-2">{guide.approval.text} <Evidence claim={guide.approval} /></p>}
       <ComposioPanel app={guide.appName} composio={composio} />
 
-      {/* 2. The four facts */}
       <dl className="my-8 grid gap-5 border-y border-line py-5 sm:grid-cols-2">
         {facts.map(([label, claim]) => (
           <div key={label}>
@@ -254,7 +250,6 @@ export default async function GuidePage({ params }: Props) {
       </dl>
       <GuideActions prompt={agentPrompt(guide)} refresh={isTested(guide) ? undefined : { app: guide.appName, lastWritten: guide.lastChecked }} />
 
-      {/* 3. The details, one tab at a time */}
       <Tabs
         tabs={[
           { label: "Hands-on work", content: <Work guide={guide} /> },

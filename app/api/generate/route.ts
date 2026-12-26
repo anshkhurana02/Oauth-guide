@@ -1,10 +1,9 @@
-// The browser calls this to look up or create a guide. Progress is sent back line by line while it works.
 import { generateGuide, NotFoundError } from "@/lib/agent";
 import { getCurated, isTested } from "@/lib/curated";
 import { finishRun, getSavedGuide, saveGuide, startRun } from "@/lib/db";
 import { toSlug } from "@/lib/slug";
 
-export const maxDuration = 300; // seconds, the most Vercel's free plan allows
+export const maxDuration = 300;
 const REFRESH_AFTER_MS = 10 * 60 * 1000;
 
 export async function POST(request: Request) {
@@ -20,7 +19,6 @@ export async function POST(request: Request) {
         try {
           controller.enqueue(encoder.encode(JSON.stringify(event) + "\n"));
         } catch {
-          /* the visitor closed the page; keep going so the guide is still saved */
         }
       };
       let run: number | null = null;
@@ -39,7 +37,6 @@ export async function POST(request: Request) {
         }
         const written = await generateGuide(input, (step, message) => send({ type: "progress", step, message }));
         send({ type: "progress", step: "save", message: "Saving your guide" });
-        // A refreshed example keeps its own address, whatever the AI calls the app.
         const guide = example ? { ...written, slug: example.slug, appName: example.appName, website: example.website } : written;
         await saveGuide(guide);
         await finishRun(run, "ready");
@@ -51,7 +48,7 @@ export async function POST(request: Request) {
         const known = error instanceof Error && /is missing$|free limit|could not complete|search failed/.test(error.message);
         send({ type: "error", message: notFound || known ? (error as Error).message : "Something went wrong while making this guide. Please try again." });
       } finally {
-        try { controller.close(); } catch { /* already closed */ }
+        try { controller.close(); } catch {}
       }
     },
   });

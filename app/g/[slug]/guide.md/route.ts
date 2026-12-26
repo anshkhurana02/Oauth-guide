@@ -1,4 +1,3 @@
-// Plain-text version of a guide, easy for AI agents to read: /g/slack/guide.md
 import { getGuide } from "@/lib/guides";
 import { guideToMarkdown } from "@/lib/markdown";
 

@@ -1,4 +1,3 @@
-// Does Composio support this app? Read from Composio's own public list, refreshed once a day.
 export type Composio =
   | { status: "managed" | "own_app"; slug: string; name: string; link: string }
   | { status: "not_listed" | "unknown" };
@@ -6,7 +5,6 @@ export type Composio =
 type Entry = { name: string; slug: string; managed: boolean };
 export const COMPOSIO_LIST = "https://docs.composio.dev/toolkits/managed-auth";
 
-// The page has two tables: apps where Composio provides the OAuth app, then apps where you bring your own.
 export function parseList(markdown: string): Entry[] {
   const split = markdown.search(/^##\s+Bring your own/im);
   if (split < 0) return [];
@@ -37,6 +35,6 @@ export async function getComposioList(): Promise<Entry[]> {
     const res = await fetch(process.env.COMPOSIO_LIST_URL ?? `${COMPOSIO_LIST}.md`, { next: { revalidate: 86_400 }, signal: AbortSignal.timeout(6000) });
     return res.ok ? parseList(await res.text()) : [];
   } catch {
-    return []; // shown as "couldn't check", never as "not supported"
+    return [];
   }
 }

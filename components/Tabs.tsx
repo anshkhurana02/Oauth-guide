@@ -1,7 +1,6 @@
 "use client";
 import { useState, type KeyboardEvent, type ReactNode } from "react";
 
-// Three buttons, one visible section. All sections stay in the page, so printing shows everything.
 export function Tabs({ tabs }: { tabs: { label: string; content: ReactNode }[] }) {
   const [active, setActive] = useState(0);
   const onKey = (e: KeyboardEvent) => {

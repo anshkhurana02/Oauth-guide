@@ -1,4 +1,3 @@
-// Web search. Tavily also returns the text of each page, so we never fetch unknown sites ourselves.
 export type Page = { url: string; title: string; text: string };
 
 export async function search(query: string, preferDomains: string[] = []): Promise<Page[]> {
@@ -10,7 +9,7 @@ export async function search(query: string, preferDomains: string[] = []): Promi
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
       query,
-      search_depth: "basic", // 1 credit
+      search_depth: "basic",
       include_raw_content: "markdown",
       max_results: 6,
       ...(preferDomains.length ? { include_domains: preferDomains, include_domains_mode: "prefer" } : {}),
@@ -28,7 +27,6 @@ export async function search(query: string, preferDomains: string[] = []): Promi
     .filter((p) => p.text.length > 80);
 }
 
-// Opens exact addresses, such as a provider's pricing page that search may have missed. Addresses that don't exist are skipped.
 export async function openPages(urls: string[]): Promise<Page[]> {
   const key = process.env.TAVILY_API_KEY;
   if (!key || !urls.length) return [];
@@ -45,6 +43,6 @@ export async function openPages(urls: string[]): Promise<Page[]> {
       .map((r) => ({ url: r.url, title: r.title || new URL(r.url).hostname + new URL(r.url).pathname, text: r.raw_content ?? "" }))
       .filter((p) => p.text.length > 200);
   } catch {
-    return []; // a bonus, never a reason to fail
+    return [];
   }
 }

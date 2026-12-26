@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function LibraryPage() {
   let failed = false;
   const searched = await recentGuides(200).catch((e) => { console.error(e); failed = true; return []; });
-  const examples = (await toCards(await exampleGuides())).map((c) => ({ ...c, origin: "curated" as const })); // keeps them in their own group
+  const examples = (await toCards(await exampleGuides())).map((c) => ({ ...c, origin: "curated" as const }));
   const others = await toCards(searched.filter((g) => !getCurated(g.slug)));
   return (
     <>

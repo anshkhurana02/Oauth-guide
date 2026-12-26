@@ -1,4 +1,3 @@
-// The only file that talks to the AI. To switch to another model or company, change this file.
 import { z } from "zod";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -10,7 +9,6 @@ export async function askJson<T extends z.ZodType>(schema: T, system: string, pr
   const base = process.env.GEMINI_BASE_URL ?? "https://generativelanguage.googleapis.com";
 
   const { $schema: _unused, ...jsonSchema } = z.toJSONSchema(schema) as Record<string, unknown>;
-  // Google documents the first format. The second is the older one, used only if the first is refused.
   const formats = [
     { responseFormat: { text: { mimeType: "application/json", schema: jsonSchema } } },
     { responseMimeType: "application/json", responseJsonSchema: jsonSchema },
@@ -37,7 +35,7 @@ export async function askJson<T extends z.ZodType>(schema: T, system: string, pr
         continue;
       }
       if (res.status === 429 || res.status >= 500) {
-        await sleep(4000 * (attempt + 1)); // free tier: wait for the per-minute limit to clear
+        await sleep(4000 * (attempt + 1));
         continue;
       }
       break;

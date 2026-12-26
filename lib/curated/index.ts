@@ -1,7 +1,3 @@
-// The four example guides. They live in code, not the database, so they always load.
-//
-// After YOU have checked a guide against its sources, set humanReviewed to true.
-// After YOU have actually done a step, change its helper from sourced(...) to tested("what happened").
 import type { Claim, Guide, Source } from "../types";
 
 const CHECKED = "2026-12-24T00:00:00.000Z";
@@ -37,7 +33,7 @@ const notion: Guide = {
   slug: "notion",
   appName: "Notion",
   website: "https://www.notion.com",
-  lastChecked: "2026-12-26T07:45:00.000Z", // the day we set it up for real
+  lastChecked: "2026-12-26T07:45:00.000Z",
   covers: "Public OAuth connections that any workspace can install",
   path: "self_serve",
   difficulty: "easy",
@@ -193,5 +189,4 @@ const linkedin: Guide = {
 export const curatedGuides: Guide[] = [notion, slack, gmail, linkedin];
 export const getCurated = (slug: string) => curatedGuides.find((g) => g.slug === slug) ?? null;
 
-// We did these steps for real. A refresh must not replace that evidence with an AI-written guide.
 export const isTested = (g: Guide) => g.steps.some((s) => s.claim.status === "tested");

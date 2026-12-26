@@ -1,4 +1,3 @@
-// Turns whatever someone types ("Trello", "https://trello.com/en") into one key: "trello".
 const ALIASES: Record<string, string> = {
   "google-mail": "gmail",
   "google-gmail": "gmail",
@@ -31,7 +30,6 @@ export function toSlug(input: string): string {
       const cut = TWO_PART_ENDINGS.has(parts.slice(-2).join(".")) ? 3 : 2;
       return slugify(parts[Math.max(0, parts.length - cut)]);
     } catch {
-      /* not a real URL, treat it as a name */
     }
   }
   const slug = slugify(raw);

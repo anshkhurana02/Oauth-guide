@@ -1,4 +1,3 @@
-// Saves finished guides in Neon (PostgreSQL). Without DATABASE_URL it uses memory, so you can still try the site.
 import { neon } from "@neondatabase/serverless";
 import type { Guide } from "./types";
 
@@ -25,13 +24,12 @@ function setup(): Promise<void> {
       started_at TIMESTAMPTZ NOT NULL DEFAULT now()
     )`;
   })().catch((e) => {
-    ready = null; // let the next request try again
+    ready = null;
     throw e;
   });
   return ready;
 }
 
-// Hyphens are ignored, so "google-calendar" and "googlecalendar" find the same guide.
 export async function getSavedGuide(slug: string): Promise<Guide | null> {
   const key = slug.replaceAll("-", "");
   if (!sql) return [...memory.values()].find((g) => g.slug.replaceAll("-", "") === key) ?? null;
@@ -56,7 +54,6 @@ export async function recentGuides(limit = 12): Promise<Guide[]> {
   return rows.map((r) => r.guide as Guide);
 }
 
-// The site is public, so cap how many new guides it makes a day. Otherwise one visitor could use up the free limits.
 export async function startRun(input: string): Promise<number | null> {
   const cap = Number(process.env.DAILY_GENERATION_LIMIT) || 30;
   if (!sql) {

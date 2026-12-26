@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-const GAP_MINUTES = 10; // the site rewrites a guide at most once in this time
+const GAP_MINUTES = 10;
 
 export function GuideActions({ prompt, refresh }: { prompt: string; refresh?: { app: string; lastWritten: string } }) {
   const [message, setMessage] = useState("");

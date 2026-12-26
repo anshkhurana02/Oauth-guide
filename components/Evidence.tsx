@@ -3,7 +3,6 @@ import { isForum } from "@/lib/evidence";
 import { monthsOld } from "@/lib/freshness";
 import { PATH_LABEL } from "@/lib/types";
 
-// Quiet when a fact is backed by a source, loud when it isn't.
 export function Evidence({ claim }: { claim: Claim }) {
   return (
     <span className="text-sm text-soft">

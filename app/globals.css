@@ -30,7 +30,6 @@ button { cursor: pointer; }
 }
 @media print { .no-print { display: none !important; } [role="tabpanel"] { display: block !important; } }
 
-/* Click-to-open rows */
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 .chevron { transition: transform 0.15s; }

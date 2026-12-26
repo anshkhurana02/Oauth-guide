@@ -1,5 +1,3 @@
-// Proves that your Notion OAuth app works, from "Allow" to a real API call.
-// It reads the secret from .env.local and never prints the secret or the token.
 import http from "node:http";
 import { randomUUID } from "node:crypto";
 

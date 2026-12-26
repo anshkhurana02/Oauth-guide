@@ -2,7 +2,6 @@
 import { useRouter } from "next/navigation";
 import { visits } from "./Sidebar";
 
-// Goes to the previous page on this site. Someone who opened a shared link goes to the library instead.
 export function BackButton() {
   const router = useRouter();
   return (
