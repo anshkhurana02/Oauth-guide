@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { Credit } from "@/components/Credit";
 
 export const visits = { count: 0, last: "" };
 
@@ -21,7 +22,7 @@ export function Sidebar() {
     }
   }, [path]);
   return (
-    <header className="no-print border-b border-line px-4 py-3 md:sticky md:top-0 md:h-screen md:w-56 md:shrink-0 md:border-b-0 md:border-r md:px-3 md:py-6">
+    <header className="no-print border-b border-line px-4 py-3 md:sticky md:top-0 md:flex md:h-screen md:flex-col md:w-56 md:shrink-0 md:border-b-0 md:border-r md:px-3 md:py-6">
       <Link href="/" className="font-display text-lg font-bold md:px-3">OAuth Runway</Link>
       <nav aria-label="Main" className="mt-2 flex gap-1 md:mt-7 md:flex-col">
         {ITEMS.map((item) => {
@@ -34,6 +35,7 @@ export function Sidebar() {
           );
         })}
       </nav>
+      <Credit className="mt-auto px-3 pt-6 max-md:hidden" />
     </header>
   );
 }
