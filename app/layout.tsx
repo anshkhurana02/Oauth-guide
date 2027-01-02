@@ -1,6 +1,7 @@
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/instrument-sans";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Credit } from "@/components/Credit";
 import { Sidebar } from "@/components/Sidebar";
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <footer className="border-t border-line px-5 py-5 sm:px-8 md:hidden"><Credit /></footer>
           </div>
         </div>
+        <Analytics />
       </body>
     </html>
   );
